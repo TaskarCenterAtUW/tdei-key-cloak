@@ -6,20 +6,21 @@ Keycloak serves as the central authentication and token management server for th
 
 Create a file named .env in your project directory and add the required environment variables:
 
-| Environment Variable           | Value                                  | Description |
-|--------------------------------|----------------------------------------|-------------|
-| `KC_DB`                        | `postgres`                             | Database type used by Keycloak |
-| `KC_DB_URL`                    | `jdbc:postgresql://your-db-host:5432/your-db-name` | Database connection URL |
-| `KC_DB_USERNAME`               | `your-db-username`                     | Database username |
-| `KC_DB_PASSWORD`               | `your-db-password`                     | Database password |
-| `KC_DB_SCHEMA`                 | `keycloak`                             | Database schema for Keycloak |
-| `KC_HEALTH_ENABLED`            | `true`                                 | Enables health check endpoints |
-| `KC_HOSTNAME_STRICT`           | `false`                                | Disables strict hostname checks |
-| `KC_HTTP_ENABLED`              | `true`                                 | Enables HTTP support |
-| `KC_PROXY`                     | `edge`                                 | Proxy mode for Keycloak |
-| `KC_PROXY_ADDRESS_FORWARDING`  | `true`                                 | Enables proxy address forwarding |
-| `KEYCLOAK_ADMIN`               | `admin`                                | Keycloak admin username |
-| `KEYCLOAK_ADMIN_PASSWORD`      | `admin-password`                       | Keycloak admin password |
+| Environment Variable                    | Value                                  | Description |
+|-----------------------------------------|----------------------------------------|-------------|
+| `KC_DB_URL`                             | `jdbc:postgresql://your-db-host:5432/your-db-name` | Database connection URL |
+| `KC_DB_USERNAME`                        | `your-db-username`                     | Database username |
+| `KC_DB_PASSWORD`                        | `your-db-password`                     | Database password |
+| `KC_DB_SCHEMA`                          | `keycloak`                             | Database schema for Keycloak |
+| `KC_HEALTH_ENABLED`                     | `true`                                 | Enables health check endpoints |
+| `KC_HTTP_MANAGEMENT_HEALTH_ENABLED`     | `false`                                | Expose `/health` on the main HTTP port (8080) instead of management port 9000 |
+| `KC_HOSTNAME_STRICT`                    | `false`                                | Disables strict hostname checks |
+| `KC_HOSTNAME`                           | `https://your-keycloak-host`           | Optional public hostname (recommended in production) |
+| `KC_HTTP_ENABLED`                       | `true`                                 | Enables HTTP support (required behind TLS-terminating proxy) |
+| `KC_PROXY_HEADERS`                      | `forwarded` or `xforwarded`            | Proxy headers to trust; must match what the reverse proxy sends |
+| `KC_BOOTSTRAP_ADMIN_USERNAME`           | `admin`                                | Initial Keycloak admin username (first start only) |
+| `KC_BOOTSTRAP_ADMIN_PASSWORD`           | `admin-password`                       | Initial Keycloak admin password (first start only) |
+
 
 ## Docker Build Command to Accept the .env File
 
@@ -43,8 +44,10 @@ Instead of using a .env file, you can pass variables directly in the command:
 docker run -e KC_DB_URL="jdbc:postgresql://your-db-host:5432/your-db-name" \
            -e KC_DB_USERNAME="your-db-username" \
            -e KC_DB_PASSWORD="your-db-password" \
-           -e KEYCLOAK_ADMIN="admin" \
-           -e KEYCLOAK_ADMIN_PASSWORD="admin-password" \
+           -e KC_BOOTSTRAP_ADMIN_USERNAME="admin" \
+           -e KC_BOOTSTRAP_ADMIN_PASSWORD="admin-password" \
+           -e KC_HTTP_ENABLED="true" \
+           -e KC_PROXY_HEADERS="forwarded" \
            -p 8080:8080 keycloak-custom
 
 ## Keycloak Portal Access
