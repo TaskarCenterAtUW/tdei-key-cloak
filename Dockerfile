@@ -1,6 +1,5 @@
 # Extend the Keycloak image
-FROM quay.io/keycloak/keycloak:25.0.4
-
+FROM quay.io/keycloak/keycloak:26.8.2
 # Set the working directory
 WORKDIR /opt/keycloak
 # Copy the realm file into the appropriate directory
